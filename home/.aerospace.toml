@@ -11,13 +11,11 @@
 # │   ECHAP       : Reload config                           │
 # │   R           : Reset layout du workspace               │
 # │   F           : Toggle float/tiling                     │
-# │                 (astuce: float+unfloat Ghostty fix      │
-# │                  partiellement le bug des tabs)         │
 # │   BACKSPACE   : Fermer toutes les fenetres sauf active  │
 # │                                                         │
 # │ Mode "shortcuts" - juste la touche (revient en main)    │
 # │   B           : Brave (new window)                      │
-# │   G           : Ghostty (new window)                    │
+# │   G           : GaragePrep (summon)                     │
 # │   D           : Dodo (sleep)                            │
 # │   L           : Lock écran                              │
 # │   S           : Sublime Text (new window)               │
@@ -133,7 +131,7 @@ on-mode-changed = [
 [mode.shortcuts.binding]
     esc = ['mode main']
     b = ['mode main', 'exec-and-forget ~/.local/bin/new-brave-window']
-    g = ['mode main', 'exec-and-forget ~/.local/bin/new-ghostty-window']
+    g = ['mode main', 'exec-and-forget open -g "garageprep://summon"'] # GaragePrep (menu-bar app)
     d = ['mode main', 'exec-and-forget pmset sleepnow'] # dodo (sleep)
     l = ['mode main', 'exec-and-forget pmset displaysleepnow'] # lock écran
     s = ['mode main', 'exec-and-forget ~/.local/bin/new-sublime-window']
