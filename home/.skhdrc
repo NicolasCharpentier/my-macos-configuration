@@ -27,6 +27,7 @@
 # │   TAB         : Workspace back-and-forth                │
 # │   TAB + MAJ   : Bouger workspace vers autre monitor     │
 # │   N           : Renommer workspace focus (Spotspaces)   │
+# │   RALT + TAB  : Ecran BenQ -> l'autre Mac (m1ddc)       │
 # │   ;           : Entrer en mode "service"                │
 # │   ,           : Entrer en mode "shortcuts"              │
 # │                                                         │
@@ -91,6 +92,10 @@ lalt + shift - tab : aerospace move-workspace-to-monitor --wrap-around next
 
 # --- Rename focused workspace (Spotspaces) ---
 lalt - n : $HOME/.local/bin/spotspaces-rename-workspace
+
+# --- Monitor input toggle (BenQ MA320U) ---
+# Sends the shared monitor to the other Mac. See docs/about-12-m1ddc.md
+lalt + ralt - tab : $HOME/.local/bin/monitor-input toggle
 
 # --- Enter service mode ---
 # ; (AZERTY)

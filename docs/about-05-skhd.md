@@ -40,6 +40,7 @@ Lives in `~/.skhdrc`. Uses hex key codes for keys that differ between AZERTY and
 | `lalt + shift + 1-9` | Move window to workspace |
 | `lalt + tab` | Workspace back-and-forth |
 | `lalt + shift + tab` | Move workspace to other monitor |
+| `lalt + ralt + tab` | Send the BenQ monitor to the other Mac ([m1ddc](about-12-m1ddc.md)) |
 | `lalt + -/+` | Resize |
 | `lalt + /` | Toggle tiles H/V |
 | `lalt + ;` | Enter service mode |

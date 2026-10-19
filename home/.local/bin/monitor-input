@@ -1,0 +1,28 @@
+#!/bin/bash
+# Switch the BenQ MA320U input over DDC/CI (m1ddc). See docs/about-12-m1ddc.md
+# Usage: monitor-input hdmi|usbc|toggle
+#   toggle = send the monitor to the other Mac: the MacBook Pro (has a battery)
+#   sends it to HDMI, the Mac mini sends it to USB-C. The monitor can't report
+#   its current input, so the toggle is based on which Mac runs it.
+# Codes were found by trial on the MA320U: the MCCS standard says 27 for USB-C,
+# but this monitor ignores 27 and uses 18 (normally "HDMI 2") for its USB-C port.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+MONITOR_NAME="BenQ MA320U"
+
+case "$1" in
+  hdmi) code=17 ;;  # Mac mini
+  usbc) code=18 ;;  # MacBook Pro
+  toggle)
+    if pmset -g batt | grep -q InternalBattery; then code=17; else code=18; fi ;;
+  *) echo "usage: $(basename "$0") hdmi|usbc|toggle" >&2; exit 2 ;;
+esac
+
+# Look the monitor up by name: its index in `m1ddc display list` differs per Mac.
+uuid=$(m1ddc display list | grep -F "$MONITOR_NAME" | sed -E 's/.*\(([^)]+)\).*/\1/' | head -1)
+if [ -z "$uuid" ]; then
+  echo "$MONITOR_NAME not found in 'm1ddc display list'" >&2
+  exit 1
+fi
+
+m1ddc display "$uuid" set input "$code"
