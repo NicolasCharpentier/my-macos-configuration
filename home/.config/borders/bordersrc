@@ -6,6 +6,8 @@ options=(
     hidpi=on
     active_color="glow(0xFFE1A860)"
     inactive_color="0x80555555"
+    # Jauge accroche une bande sous la fenêtre Claude : pas de bordure autour.
+    blacklist="Jauge"
 )
 
 borders "${options[@]}"
