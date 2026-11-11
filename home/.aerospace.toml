@@ -67,7 +67,7 @@ default-root-container-orientation = 'auto'
 # See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center', 'exec-and-forget open -g "spotspaces://refresh"']
-on-focus-changed = ['move-mouse window-lazy-center', 'exec-and-forget open -g "spotspaces://refresh"']
+on-focus-changed = ['move-mouse window-lazy-center', 'exec-and-forget open -g "spotspaces://refresh"', 'exec-and-forget ~/.local/bin/aerospace-remember-focus.sh']
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
@@ -109,7 +109,7 @@ on-mode-changed = [
     inner.horizontal = 15
     inner.vertical =   15
     outer.left =       15
-    outer.bottom =     15
+    outer.bottom =     26
     outer.top =        [{ monitor."Built-in.*" = 3 }, { monitor.main = 3 }, 15]
     outer.right =      15
 
@@ -161,7 +161,14 @@ run = "layout floating"
 # d'une machine à l'autre. Sur un setup mono-écran la commande ne fait rien.
 [[on-window-detected]]
 if.app-id = "com.google.Chrome"
-run = ["layout floating", "move-node-to-monitor secondary"]
+run = [
+    "layout floating",
+    "move-node-to-monitor secondary",
+    # Ne pas voler le focus : on rend la main à la fenêtre précédente.
+    # `focus-back-and-forth` ne suffit pas (historique cassé dès qu'une fenêtre
+    # Chrome est fermée), d'où le couple remember/refocus par window-id.
+    "exec-and-forget ~/.local/bin/aerospace-refocus-prev.sh",
+]
 
 # Apply pins from ~/.config/aerospace-locks/registry.json on every new window.
 # Catch-all rule (no `if.*` filter) coexists with the rules above — AeroSpace

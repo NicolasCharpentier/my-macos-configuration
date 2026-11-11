@@ -22,6 +22,8 @@ This replaced the old `G` binding (Ghostty new window — Ghostty is no longer u
 
 Nothing to stow — the binding lives in `home/.aerospace.toml` and the mode-help label in `home/.config/aerospace-mode-labels.toml`, both already managed by this repo. Install the app itself from `~/Projets/GaragePrep` (private); it registers the `garageprep://` URL handler.
 
+The app must be **running** for the binding to summon the panel, so it is started at login by a launchd agent (`~/Library/LaunchAgents/com.azer.garageprep.plist`, installed with `task login-item` in `~/Projets/GaragePrep`). It also restarts on a crash; a deliberate Quit from the menu stays quit until the next login.
+
 ## Output
 
 Prepped files are written to `~/Music/GaragePrep`.
