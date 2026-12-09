@@ -155,6 +155,13 @@ run = "layout tiling"
 if.app-id = "com.macpaw.CleanMyMac-mas"
 run = "layout floating"
 
+# Yada (app de dictée, ~/Projets/yada) : fenêtre sans bordure, de forme et de
+# taille choisies par l'app. Ne jamais la tuiler ni la redimensionner.
+# Pas de bundle id tant qu'elle tourne via `cargo run` : on filtre sur le nom.
+[[on-window-detected]]
+if.app-name-regex-substring = "^yada$"
+run = "layout floating"
+
 # Chrome sert uniquement aux tests d'agents : on le laisse flottant (les agents
 # le redimensionnent librement) et on l'envoie sur le second écran.
 # `secondary` = le moniteur non-principal, quel que soit son nom : portable
