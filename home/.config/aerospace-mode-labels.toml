@@ -5,6 +5,7 @@ d = "Sleep"
 l = "Lock screen"
 s = "Sublime (new window)"
 v = "Screensaver"
+t = "TV (share window or screen)"
 p = "Toggle pin"
 
 [service]

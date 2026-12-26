@@ -20,6 +20,7 @@
 # │   L           : Lock écran                              │
 # │   S           : Sublime Text (new window)               │
 # │   V           : Screensaver (ScreenSaverEngine)         │
+# │   T           : TV (share window or screen)             │
 # │   P           : Toggle pin (current app ↔ workspace)    │
 # └─────────────────────────────────────────────────────────┘
 
@@ -136,6 +137,7 @@ on-mode-changed = [
     l = ['mode main', 'exec-and-forget pmset displaysleepnow'] # lock écran
     s = ['mode main', 'exec-and-forget ~/.local/bin/new-sublime-window']
     v = ['mode main', 'exec-and-forget open -a ScreenSaverEngine'] # Screensaver
+    t = ['mode main', 'exec-and-forget open "$HOME/Applications/Salon.app"']
     # Keep `p` (toggle pin) last: ModeHelpView renders the dynamic pin sub-list
     # directly under it, so any binding after `p` looks orphaned below that list.
     p = ['mode main', 'exec-and-forget ~/.local/bin/aerospace-toggle-pin.sh']
